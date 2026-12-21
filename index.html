@@ -255,7 +255,7 @@
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     horizon = H * 0.42;
     K = H * 0.64;
-    roadHalf = Math.min(W * 0.50, H * 0.74);
+    roadHalf = Math.min(W * 0.50, H * 0.44);
     buildStars(); buildSkyline();
   }
   window.addEventListener('resize', resize);
@@ -310,6 +310,8 @@
         var top = horizon - b.h;
         ctx.fillStyle = '#0b0e1b';
         ctx.fillRect(x, top, b.w, b.h + 2);
+        ctx.fillStyle = 'rgba(110,130,200,.22)';
+        ctx.fillRect(x, top, b.w, 1.5);
         ctx.fillStyle = b.warm ? 'rgba(255,196,120,.55)' : 'rgba(120,200,255,.45)';
         for (var w = 0; w < b.win.length; w++) {
           ctx.fillRect(x + b.win[w][0], top + b.win[w][1], 3, 4);
