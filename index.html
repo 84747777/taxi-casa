@@ -798,7 +798,7 @@
       lastKmh = kmh;
       $('speedVal').textContent = kmh;
       var frac = clamp((speed - 6) / (46 * SPD_MAX - 6), 0, 1);
-      $('speedFill').style.width = (8 + frac * 92) + '%';
+      $('speedFill').style.width = (kmh === 0 ? 0 : (8 + frac * 92)) + '%';
       var hot = frac > 0.74;
       if (hot !== lastHot) { lastHot = hot; $('speedPill').classList.toggle('hot', hot); }
     }
